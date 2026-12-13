@@ -81,7 +81,7 @@ export default function Llm() {
       <Table
         head={["Notebook", "Problem", "Fix"]}
         rows={[
-          ["HW02 Part B, cell 9", <><code>llm_with_tools</code> is used but never defined in the saved notebook.</>, <code>llm_with_tools = ChatOllama(model="mistral").bind_tools([get_current_time])</code>],
+          ["HW02 Part B, cell 9", <><code>llm_with_tools</code> was used but never defined in the submitted notebook (restored in your copy on Dec 13).</>, <code>llm_with_tools = ChatOllama(model="mistral").bind_tools([get_current_time])</code>],
           ["HW-Harness, Basic Tools", <><code>memory = {'{""}'}</code> is a set, so <code>memory[key] = value</code> crashes.</>, <code>memory = {"{}"}</code>],
           ["HW-Harness, classify_intent", "Exact-match check: any extra word → \"chat\" (20% accuracy).", "Use the Intent router block"],
         ]}

@@ -28,3 +28,38 @@ for d in ["mnist", "fashion_mnist", "cifar10"]:
 # 4) Horses vs camels (pip install kagglehub)
 import kagglehub
 print(kagglehub.dataset_download("akrsnv/horses-and-camels", output_dir=os.path.join(root, "horses-and-camels")))
+
+# 5) HW08-HW12 models (about 4 GB in total). Same folders the Detection / BLIP / Segmentation scripts use.
+from urllib.request import urlretrieve
+from huggingface_hub import hf_hub_download
+
+yolo = os.path.join(root, "yolov3")                      # YOLOv3 (HW08 A): 236 MB
+os.makedirs(yolo, exist_ok=True)
+for name, url in {"yolov3.cfg": "https://raw.githubusercontent.com/pjreddie/darknet/master/cfg/yolov3.cfg",
+                  "coco.names": "https://raw.githubusercontent.com/pjreddie/darknet/master/data/coco.names"}.items():
+    if not os.path.exists(os.path.join(yolo, name)):
+        urlretrieve(url, os.path.join(yolo, name))
+if not os.path.exists(os.path.join(yolo, "yolov3.weights")):
+    hf_hub_download(repo_id="homohapiens/darknet-yolov4", filename="yolov3.weights", local_dir=yolo)
+print("ok yolov3 in", yolo)
+
+sam = os.path.join(root, "sam_vit_b_01ec64.pth")         # SAM ViT-B (HW12): 375 MB
+if not os.path.exists(sam):
+    urlretrieve("https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth", sam)
+print("ok sam", sam)
+
+from torchvision.models import segmentation               # DeepLabV3 / LR-ASPP (HW11 B)
+segmentation.deeplabv3_mobilenet_v3_large(weights="DEFAULT")
+segmentation.lraspp_mobilenet_v3_large(weights="DEFAULT")
+print("ok deeplabv3 + lraspp")
+
+from transformers import (Owlv2Processor, Owlv2ForObjectDetection, BlipProcessor, BlipForQuestionAnswering,
+                          BlipForImageTextRetrieval, BlipForConditionalGeneration)
+for name, model_class, processor_class in [               # saved in ~/.cache/huggingface
+        ("google/owlv2-base-patch16-ensemble", Owlv2ForObjectDetection, Owlv2Processor),   # HW08 B
+        ("Salesforce/blip-vqa-base", BlipForQuestionAnswering, BlipProcessor),              # HW10
+        ("Salesforce/blip-itm-base-coco", BlipForImageTextRetrieval, BlipProcessor),        # HW10 B
+        ("Salesforce/blip-image-captioning-base", BlipForConditionalGeneration, BlipProcessor)]:
+    processor_class.from_pretrained(name)
+    model_class.from_pretrained(name)
+    print("ok", name)

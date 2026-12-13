@@ -13,7 +13,7 @@ const at = INDEX.findIndex((n) => n.id === "hw02b") + 1;
 const allNotebooks = () => (hasTry2() ? [...INDEX.slice(0, at), TRY2, ...INDEX.slice(at)] : INDEX);
 const cellCount = (n) => (n.id === TRY2.id ? "AI chat" : `${n.n} cells`);
 
-const TOPIC_PAGE = { image: "images", llm: "llm", transfer: "transfer", cnn: "cnn", keras: "keras", binary: "binary" };
+const TOPIC_PAGE = { image: "images", llm: "llm", transfer: "transfer", cnn: "cnn", keras: "keras", binary: "binary", detect: "detect", vit: "vit", blip: "blip", segment: "segment" };
 
 // Tiny markdown renderer: headings, bold, italics, inline code, lists, paragraphs.
 function inline(text) {

@@ -64,6 +64,27 @@ export default function Fixes() {
         ]}
       />
 
+      <H2 id="hw08-12">Detection, ViT, BLIP, segmentation (HW08–HW12)</H2>
+      <Table
+        head={["Error", "Fix"]}
+        rows={[
+          [<C>module 'cv2.dnn' has no attribute 'readNetFromDarknet'</C>, <>OpenCV 5 got installed: <C>%pip install "opencv-python&lt;5" "opencv-python-headless&lt;5"</C>, then Kernel → Restart</>],
+          [<><C>Failed to parse NetParameter file: yolov3.cfg</C> / weights error</>, <>A download was cut off: delete <C>~/datasets/yolov3</C> and run <C>get_yolo_files()</C> again</>],
+          [<><C>No module named 'transformers'</C> / <C>'segment_anything'</C></>, <><C>%pip install transformers</C> / <C>%pip install segment-anything</C>, then restart (both are already in pc-final)</>],
+          ["OWLv2 finds nothing", "Threshold too high: OWLv2 scores are often only 0.2–0.4. Try 0.1–0.2."],
+          [<><C>403 Forbidden</C> / <C>cannot identify image file</C> when loading a URL</>, <>The site blocks scripts: use another image URL, or download it in the browser and use the file name</>],
+          [<C>OpenCV cannot open the video</C>, <>Wrong path or codec: check <C>!ls</C>; convert to .mp4 or use the default sample URL</>],
+          ["Output .mp4 does not play in QuickTime", <>Open it in VLC or the browser, or change <C>"mp4v"</C> to <C>"avc1"</C></>],
+          ["ViT error in extract_patches / reshape", "IMG_SIZE must be a multiple of PATCH_SIZE (224 with 16 or 32)."],
+          ["ViT accuracy stuck near 50%", "Normal with ~300 images: ViTs need lots of data. Train longer, or report it and compare with the CNN."],
+          ["BLIP warning about max_length", "Harmless (only a generation-length notice)."],
+          [<C>FileNotFoundError: sam_vit_b_01ec64.pth</C>, <>Use <C>load_sam()</C>: it downloads the checkpoint (375 MB) to <C>~/datasets</C></>],
+          ["SAM script ran but made no masks", <><C>prompts.json</C> is empty (click tool closed early): delete it or run the tool again and press Enter after each image</>],
+          ["Click / outline tool window never opens", <>Run it in Terminal with <C>python prompt_tool.py</C>, not inside Jupyter</>],
+          [<C>Mask sizes differ</C>, "The reference was drawn on a different-size image: outline the same files that are in images/."],
+        ]}
+      />
+
       <H2 id="llm">Ollama / LangChain</H2>
       <Table
         head={["Error", "Fix"]}

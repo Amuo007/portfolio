@@ -31,6 +31,24 @@ export const BLOCKS = {
   llm_tools: { title: "Tools (function calling)", page: "llm" },
   llm_intents: { title: "Intent router + accuracy", page: "llm" },
   llm_chatbot: { title: "Full chatbot (memory, web, vision)", page: "llm" },
+  yolo: { title: "YOLOv3 functions (OpenCV DNN)", page: "detect" },
+  yolo_recipe: { title: "YOLO + NMS experiment (settings)", page: "detect" },
+  owl: { title: "OWLv2 functions (text-prompt detection)", page: "detect" },
+  owl_recipe: { title: "Find people + save crops (settings)", page: "detect" },
+  vit_data: { title: "Image folder -> tf.data", page: "vit" },
+  vit_model: { title: "ViT + CNN models (Keras)", page: "vit" },
+  vit_recipe: { title: "Train ViT vs CNN (settings)", page: "vit" },
+  blip: { title: "BLIP functions (VQA, yes/no, ITM, caption)", page: "blip" },
+  blip_recipe: { title: "VQA vs ITM classifier (settings)", page: "blip" },
+  seg_cluster: { title: "K-means / Mean Shift functions", page: "segment" },
+  seg_cluster_recipe: { title: "K, elbow, Mean Shift, Otsu (settings)", page: "segment" },
+  seg_video: { title: "DeepLabV3 / LR-ASPP functions (video)", page: "segment" },
+  seg_video_recipe: { title: "Segment a video, compare models (settings)", page: "segment" },
+  sam: { title: "SAM functions (prompts, masks, IoU)", page: "segment" },
+  sam_recipe: { title: "SAM: point vs pos+neg vs box (settings)", page: "segment" },
+  sam_iou_recipe: { title: "SAM masks vs your outlines: IoU (settings)", page: "segment" },
+  prompt_tool: { title: "Click tool: prompt_tool.py (run in Terminal)", page: "segment" },
+  outline_tool: { title: "Outline tool: outline_tool.py (run in Terminal)", page: "segment" },
 };
 for (const [id, b] of Object.entries(BLOCKS)) {
   b.id = id;
@@ -50,6 +68,14 @@ export const RECIPES = {
   keras_cnn: { title: "Keras CNN (HW04 in Keras)", blocks: ["metrics", "keras_cnn"] },
   llm_harness: { title: "Intent router (HW-Harness)", blocks: ["llm_langchain", "llm_intents"] },
   llm_chatbot: { title: "Chatbot (HW07)", blocks: ["llm_langchain", "llm_intents", "llm_chatbot"] },
+  yolo: { title: "YOLOv3 + NMS (HW08 Part A)", blocks: ["yolo", "yolo_recipe"] },
+  owl: { title: "OWLv2 people + crops (HW08 Part B)", blocks: ["owl", "owl_recipe"] },
+  vit: { title: "ViT vs CNN (HW09)", blocks: ["metrics", "vit_data", "vit_model", "vit_recipe"] },
+  blip: { title: "BLIP VQA vs ITM (HW10)", blocks: ["metrics", "blip", "blip_recipe"] },
+  seg_cluster: { title: "K-means + Mean Shift (HW11 Part A)", blocks: ["seg_cluster", "seg_cluster_recipe"] },
+  seg_video: { title: "DeepLabV3 vs LR-ASPP video (HW11 Part B)", blocks: ["seg_video", "seg_video_recipe"] },
+  sam: { title: "SAM prompts (HW12 Part A)", blocks: ["sam", "sam_recipe"] },
+  sam_iou: { title: "SAM IoU vs your outlines (HW12 Part B)", blocks: ["sam", "sam_iou_recipe"] },
 };
 
 export function recipeScript(id) {

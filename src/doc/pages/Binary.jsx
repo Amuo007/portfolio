@@ -4,7 +4,7 @@ import { OriginalLinks } from "./Notebooks";
 export default function Binary() {
   return (
     <>
-      <PageHead kicker="HW06 Part B · horses vs camels" title="Binary metrics: BCE vs CCE" likely="most">
+      <PageHead kicker="HW06 Part B · horses vs camels" title="Binary metrics: BCE vs CCE" likely="high">
         Train ResNet50 four ways (<Term k="sigmoid">sigmoid</Term> + <Term k="bce">BCE</Term> or{" "}
         <Term k="softmax">softmax</Term> + <Term k="cce">CCE</Term>, frozen or full) and report every metric.
       </PageHead>

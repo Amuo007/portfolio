@@ -32,7 +32,7 @@ x = augment(inputs)                        # put right after keras.Input(...)`;
 export default function Augment() {
   return (
     <>
-      <PageHead kicker="albumentations · not in any homework yet" title="Data augmentation" likely="high">
+      <PageHead kicker="albumentations · not in any homework yet" title="Data augmentation" likely="mid">
         <Term k="augmentation">Augmentation</Term> randomly changes each training image every epoch (flip, rotate,
         brighten…), so a small dataset looks bigger and the model <Term k="overfit">overfits</Term> less.
       </PageHead>

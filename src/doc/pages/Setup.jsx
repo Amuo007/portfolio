@@ -1,47 +1,53 @@
 import { Block, BlockSection, Callout, Code, H2, PageHead, Table, Term } from "../components";
 
-const CONDA = `conda create -n exam python=3.12 -y
-conda activate exam
+const CONDA = `conda create -n pc-final python=3.12 -y
+conda activate pc-final
+# keep OpenCV on 4.x forever (OpenCV 5 removed cv2.dnn.readNetFromDarknet, used for YOLOv3)
+printf 'opencv-python<5\\nopencv-python-headless<5\\n' > "$CONDA_PREFIX/pip-constraints.txt"
+printf '[install]\\nconstraint = %s/pip-constraints.txt\\n' "$CONDA_PREFIX" > "$CONDA_PREFIX/pip.conf"
 pip install numpy matplotlib pandas seaborn scikit-learn pillow opencv-python tqdm requests torch torchvision torchaudio tensorflow keras kaggle scikit-image albumentations
-pip install jupyter ipykernel kagglehub
-python -m ipykernel install --user --name exam --display-name "Python (exam)"
+pip install jupyter ipykernel kagglehub transformers huggingface_hub timm scipy segment-anything
+pip install langchain-core langchain-ollama langchain-community langchain-classic langchain-huggingface sentence-transformers faiss-cpu ddgs openai
+python -m ipykernel install --user --name pc-final --display-name "Python (pc-final)"
 jupyter notebook`;
 
-const VENV = `python3.12 -m venv ~/exam-env          # or: uv venv --python 3.12 ~/exam-env
-source ~/exam-env/bin/activate
-pip install numpy matplotlib pandas seaborn scikit-learn pillow opencv-python tqdm requests torch torchvision torchaudio tensorflow keras kaggle scikit-image albumentations jupyter ipykernel kagglehub`;
+const USE = `conda activate pc-final
+jupyter notebook`;
 
 export default function Setup() {
   return (
     <>
       <PageHead kicker="Do this before the exam" title="Setup & downloads">
-        A fresh environment with the professor's exact list, then download every dataset and model once so
-        nothing big downloads during the 40 minutes.
+        Your Mac already has the <code>pc-final</code> environment with every library (all 25 course notebooks run
+        in it). Run the warm-up cell once so nothing big downloads during the 55 minutes.
       </PageHead>
 
-      <Callout type="warn" title="Your current Anaconda base environment is broken for this">
-        In <code>/opt/anaconda3</code> NumPy was upgraded to 2.x, and TensorFlow, pandas, scikit-learn and seaborn
-        now fail to import there. Make the new environment below instead of using <code>base</code>.
+      <Callout type="tip" title="Already done on this Mac">
+        Open a terminal and run the two lines below, then in Jupyter pick <b>Kernel → Change kernel → Python (pc-final)</b>.
+        Do not use <code>base</code>: in <code>/opt/anaconda3</code> NumPy 2 breaks TensorFlow, pandas and scikit-learn.
       </Callout>
+      <Code code={USE} lang="bash" title="terminal" />
 
       <H2 id="checklist">Checklist</H2>
       <ol className="steps">
-        <li><b>Create the environment</b> (below, ~5 min). Python 3.12 works with every package. This exact list was installed and tested.</li>
+        <li><b>Use pc-final</b> (above). Only if it is ever lost, rebuild it with the commands below (~10 min).</li>
         <li><b>Run the check cell.</b> Every line should say OK and the Device should be <code>mps</code>.</li>
-        <li><b>Run the warm-up cell</b> once, the day before (CIFAR-10 alone can take 30+ minutes). It downloads MNIST, Fashion-MNIST, CIFAR-10, horses vs camels and the pretrained weights.</li>
+        <li><b>Run the warm-up cell</b> once, the day before (about 4 GB: datasets, ImageNet weights, YOLOv3, SAM, OWLv2, BLIP, DeepLabV3).</li>
         <li><b>Start Ollama</b> only if you want the LLM page to work (<code>ollama pull mistral</code>, <code>ollama pull llava</code>).</li>
         <li><b>Bookmark this site.</b></li>
       </ol>
 
-      <H2 id="env">Create the environment</H2>
-      <p>Conda (what you used for the homeworks):</p>
+      <H2 id="env">Rebuild the environment (only if needed)</H2>
+      <p>
+        The first <code>pip install</code> line is the professor's list; the next two add what the homeworks also import.
+        The two <code>printf</code> lines stop any later <code>pip install -U opencv-python</code> (HW7's first cell has
+        one) from upgrading to OpenCV 5.
+      </p>
       <Code code={CONDA} lang="bash" title="terminal" />
-      <p>Or without conda:</p>
-      <Code code={VENV} lang="bash" title="terminal" />
       <Callout type="tip">
-        <code>kagglehub</code>, <code>jupyter</code> and <code>ipykernel</code> are not in the professor's list but the
-        homeworks need them. Inside a notebook you can always install a missing package with{" "}
-        <code>%pip install name</code>, then restart the kernel.
+        <code>kagglehub</code>, <code>transformers</code> (OWLv2, BLIP), <code>segment-anything</code> (SAM) and the LangChain
+        packages are not in the professor's list but the homeworks need them. Inside a notebook you can always install a
+        missing package with <code>%pip install name</code>, then restart the kernel.
       </Callout>
 
       <BlockSection id="setup_check">
@@ -51,8 +57,9 @@ export default function Setup() {
 
       <BlockSection id="warmup">
         <p>
-          Pre-downloads everything into <code>~/datasets</code>, <code>~/.cache/torch</code> and <code>~/.keras</code>.
-          CIFAR-10 comes from a very slow university server (over 30 minutes for half the file in testing), so do this before the exam.
+          Pre-downloads everything into <code>~/datasets</code>, <code>~/.cache/torch</code>, <code>~/.cache/huggingface</code>{" "}
+          and <code>~/.keras</code>: datasets, ImageNet weights, and the HW08–HW12 models (YOLOv3 files and the SAM checkpoint
+          go to <code>~/datasets</code>, where the Detection and Segmentation scripts look first). Safe to re-run.
         </p>
         <Block id="warmup" />
       </BlockSection>
@@ -85,7 +92,7 @@ export default function Setup() {
           ["Install a package", <code>%pip install albumentations</code>],
           ["Run a terminal command", <code>!ls dataset</code>],
           ["Something is weird", "Kernel → Restart & Run All"],
-          ["Pick the exam environment", "Kernel → Change kernel → Python (exam)"],
+          ["Pick the exam environment", "Kernel → Change kernel → Python (pc-final)"],
           ["Export", "File → Save and Export Notebook As → HTML / PDF"],
         ]}
       />

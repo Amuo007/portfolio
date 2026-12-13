@@ -18,33 +18,40 @@ export default function Home() {
         <kbd>⌘</kbd> <kbd>K</kbd> (Mac) or <kbd>Ctrl</kbd> <kbd>K</kbd> to search everything: pages, functions, settings, words.
       </Callout>
 
-      <H2 id="plan">40-minute game plan</H2>
+      <Callout type="exam" title="Final exam, Part B">
+        55 minutes on your laptop. Internet is allowed; ChatGPT and Copilot are not. The task resembles one of the past
+        homeworks (any of HW01–HW12). Start Jupyter with <code>conda activate pc-final</code> then{" "}
+        <code>jupyter notebook</code>, kernel <b>Python (pc-final)</b>.
+      </Callout>
+
+      <H2 id="plan">55-minute game plan</H2>
       <ol className="steps">
         <li>
           <b>0–3 min · Match the task.</b> Use the table below or the "Most likely" list. Open that page.
         </li>
         <li>
-          <b>3–6 min · Get the code.</b> Click <i>Copy full script</i> (paste into one Jupyter cell) or{" "}
+          <b>3–8 min · Get the code.</b> Click <i>Copy full script</i> (paste into one Jupyter cell) or{" "}
           <i>Download .ipynb</i> (cells already split). Run once with <code>EPOCHS = 1</code> to check it works.
         </li>
         <li>
-          <b>6–25 min · Change the SETTINGS block, then run for real.</b> Only the lines between the dashed
-          comment lines need edits: dataset, model, epochs, head, etc.
+          <b>8–35 min · Change the SETTINGS block, then run for real.</b> Only the lines between the dashed
+          comment lines need edits: dataset, image, model, epochs, thresholds, etc.
         </li>
         <li>
-          <b>25–35 min · Results + answers.</b> Plots and metrics print automatically. Written questions? Each
+          <b>35–48 min · Results + answers.</b> Plots and metrics print automatically. Written questions? Each
           page ends with ready answers ("Theory answers").
         </li>
         <li>
-          <b>35–40 min · Save + submit.</b> File → Save, then export as PDF/HTML if asked.
+          <b>48–55 min · Save + submit.</b> File → Save, then export as PDF/HTML if asked.
         </li>
       </ol>
 
       <H2 id="likely">What will probably be asked</H2>
       <p>
-        The professor said to pre-install{" "}
+        The study guide lists the same install line as the midterm:{" "}
         <code>numpy matplotlib pandas seaborn scikit-learn pillow opencv-python tqdm requests torch torchvision torchaudio tensorflow keras kaggle scikit-image albumentations</code>.
-        Reading that list:
+        The ranking is a guess: homeworks after the midterm (HW08–HW12) have not been tested yet, and code that runs with
+        only that list ranks higher.
       </p>
       <div className="cards">
         {topics.map((p, i) => (
@@ -63,15 +70,17 @@ export default function Home() {
       <Table
         head={["Library in the list", "What it points to", "Page"]}
         rows={[
-          [<code>torch, torchvision</code>, "PyTorch CNNs and pretrained models (HW03, HW04, HW06)", <L to="transfer">Transfer</L>],
+          [<code>tensorflow, keras</code>, "ViT from scratch vs CNN (HW09); filter visualization (HW05), Keras ResNet50 (HW06 A)", <><L to="vit">ViT</L> · <L to="keras">Keras</L></>],
+          [<code>opencv-python</code>, "YOLOv3 through cv2.dnn + NMS (HW08 A); reading video frames (HW11 B); image basics (HW01)", <><L to="detect">Detection</L> · <L to="images">Images</L></>],
+          [<code>scikit-learn</code>, "K-means and Mean Shift segmentation (HW11 A); metrics: confusion matrix, ROC/AUC (HW06)", <><L to="segment">Segmentation</L> · <L to="binary">Metrics</L></>],
+          [<code>torch, torchvision</code>, "Pretrained CNNs (HW03, HW04, HW06); DeepLabV3 / LR-ASPP segmentation (HW11 B)", <><L to="transfer">Transfer</L> · <L to="segment" sub="block-seg_video">Video</L></>],
           [<code>kaggle</code>, "Downloading a Kaggle dataset: horses vs camels again, or a new one", <L to="setup" sub="kaggle">Setup</L>],
-          [<code>scikit-learn, seaborn</code>, "Train/val split, confusion matrix, precision, recall, ROC/AUC (HW06)", <L to="binary">Metrics</L>],
           [<code>albumentations</code>, "Data augmentation. No homework used it, so it is the most likely new twist", <L to="augment">Augmentation</L>],
-          [<code>tensorflow, keras</code>, "Keras models: filter visualization (HW05), Keras ResNet50 (HW06 A)", <L to="keras">Keras</L>],
-          [<code>opencv-python, scikit-image, pillow</code>, "Loading and processing images (HW01)", <L to="images">Images</L>],
+          [<code>scikit-image, pillow, seaborn</code>, "Sample photos (coffee, chelsea, astronaut), loading images, heatmaps", "—"],
           [<code>pandas, tqdm, matplotlib</code>, "Results tables, progress bars, plots (used everywhere)", "—"],
           [<code>requests</code>, "Download a file/image from a URL, or call Ollama's web API without LangChain", <L to="llm" sub="requests">LLM</L>],
           [<code>torchaudio</code>, "Part of the standard PyTorch install line; audio work is unlikely", "—"],
+          [<span className="muted">not listed: transformers, segment-anything</span>, "OWLv2 (HW08 B), BLIP (HW10), SAM (HW12): already in pc-final; pip install works (internet allowed)", <><L to="blip">BLIP</L> · <L to="segment" sub="block-sam">SAM</L></>],
           [<span className="muted">not listed: langchain, ollama, faiss</span>, "The LLM homeworks (HW02 B, Harness, HW07) are unlikely, but covered just in case", <L to="llm">LLM</L>],
         ]}
       />
@@ -80,6 +89,13 @@ export default function Home() {
       <p className="muted">Variables in <code>CAPS</code> are in the SETTINGS block at the top of each script.</p>
       <Ifs
         rows={[
+          ["Detect objects / compare NMS thresholds", <><L to="detect">YOLO script</L>: <code>IMAGE</code>, <code>CONF</code>, <code>NMS_TRY</code></>],
+          ["Find people (or anything) from text prompts", <><L to="detect" sub="block-owl_recipe">OWLv2 script</L>: <code>PROMPTS</code>, <code>THRESHOLD</code>, <code>PAD_RATIO</code></>],
+          ["Build a Vision Transformer / compare with a CNN", <><L to="vit">ViT script</L>: <code>PATCH_SIZE</code>, <code>TRANSFORMER_LAYERS</code>, <code>MODELS</code></>],
+          ["Ask BLIP yes/no questions, ITM threshold", <><L to="blip">BLIP script</L>: <code>QUESTION</code>, <code>ITM_THRESHOLDS</code></>],
+          ["K-means / elbow / Mean Shift on an image", <><L to="segment">Segmentation</L>: <code>IMAGE</code>, <code>KS</code>, <code>MS_QUANTILE</code></>],
+          ["Segment a video with DeepLabV3 vs LR-ASPP", <><L to="segment" sub="block-seg_video_recipe">Video script</L>: <code>VIDEO = "01.mp4"</code></>],
+          ["SAM with points / box, IoU against outlines", <><L to="segment" sub="block-sam_recipe">SAM scripts</L> + the click and outline tools</>],
           ["Use another Kaggle dataset", <>Change <code>KAGGLE_SLUG</code> (the <code>owner/name</code> part of the URL). No test folder? It is split off automatically. <L to="transfer" sub="settings">→</L></>],
           ["Use VGG16 / ResNet18 / MobileNet / EfficientNet", <><code>MODEL_NAME = "vgg16"</code>. Layer names differ per model: <L to="transfer" sub="layers">see the table</L>.</>],
           ["Freeze everything except the last layer", <><code>freeze=True, train_layers=()</code></>],

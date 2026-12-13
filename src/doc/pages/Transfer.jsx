@@ -5,7 +5,7 @@ import { OriginalLinks } from "./Notebooks";
 export default function Transfer() {
   return (
     <>
-      <PageHead kicker="HW03 · horses vs camels" title="Transfer learning" likely="most">
+      <PageHead kicker="HW03 · horses vs camels" title="Transfer learning" likely="high">
         Take a <Term k="pretrained">pretrained</Term> ResNet50, swap its last layer for your classes,{" "}
         <Term k="freeze">freeze</Term> most of it, and train the rest on a Kaggle folder dataset.
       </PageHead>

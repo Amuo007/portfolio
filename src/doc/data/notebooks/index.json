@@ -26,10 +26,10 @@
  {
   "id": "hw02b",
   "title": "HW02 Part B",
-  "desc": "LangChain + Ollama: ask Mistral the time, fix it with a tool",
+  "desc": "LangChain + Ollama: ask Mistral the time, fix it with a tool (missing cell restored)",
   "file": "HW-2B.ipynb",
   "topic": "llm",
-  "n": 10
+  "n": 11
  },
  {
   "id": "hw03a",
@@ -102,5 +102,85 @@
   "file": "HW7.ipynb",
   "topic": "llm",
   "n": 45
+ },
+ {
+  "id": "hw08a",
+  "title": "HW08 Part A",
+  "desc": "YOLOv3 with OpenCV DNN: confidence filter, NMS, NMS thresholds",
+  "file": "HW08-PART-A.ipynb",
+  "topic": "detect",
+  "n": 16
+ },
+ {
+  "id": "hw08b",
+  "title": "HW08 Part B",
+  "desc": "OWLv2 open-vocabulary person detection, padded crops",
+  "file": "hw8 partb.ipynb",
+  "topic": "detect",
+  "n": 9
+ },
+ {
+  "id": "hw09a",
+  "title": "HW09 Part A",
+  "desc": "Vision Transformer from scratch (Keras) on horses vs camels",
+  "file": "hw-ica9.ipynb",
+  "topic": "vit",
+  "n": 17
+ },
+ {
+  "id": "hw09b",
+  "title": "HW09 Part B",
+  "desc": "ViT vs CNN: accuracy, loss, mistakes, training time, parameters",
+  "file": "hw-icb9.ipynb",
+  "topic": "vit",
+  "n": 23
+ },
+ {
+  "id": "hw10a",
+  "title": "HW10 Part A",
+  "desc": "BLIP VQA: is there a car? forced yes/no answers, accuracy",
+  "file": "HW10A.ipynb",
+  "topic": "blip",
+  "n": 9
+ },
+ {
+  "id": "hw10b",
+  "title": "HW10 Part B",
+  "desc": "BLIP VQA vs image-text matching (ITM) as a car classifier (missing cell restored)",
+  "file": "HW10b.ipynb",
+  "topic": "blip",
+  "n": 11
+ },
+ {
+  "id": "hw11a",
+  "title": "HW11 Part A",
+  "desc": "Unsupervised segmentation: K-means, elbow method, Mean Shift",
+  "file": "HW-a11.ipynb",
+  "topic": "segment",
+  "n": 13
+ },
+ {
+  "id": "hw11b",
+  "title": "HW11 Part B",
+  "desc": "Video semantic segmentation: DeepLabV3 vs LR-ASPP",
+  "file": "hw11b.ipynb",
+  "topic": "segment",
+  "n": 8
+ },
+ {
+  "id": "hw12a",
+  "title": "HW12 Part A",
+  "desc": "SAM (ViT-B) masks from point, point + negative, and box prompts",
+  "file": "HW12A.ipynb",
+  "topic": "segment",
+  "n": 9
+ },
+ {
+  "id": "hw12b",
+  "title": "HW12 Part B",
+  "desc": "SAM masks vs your own outlines: IoU table, error maps",
+  "file": "hw12-b.ipynb",
+  "topic": "segment",
+  "n": 10
  }
 ]

@@ -15,8 +15,12 @@ import Llm from "./pages/Llm";
 import Notebooks from "./pages/Notebooks";
 import Fixes from "./pages/Fixes";
 import Glossary from "./pages/Glossary";
+import Detect from "./pages/Detect";
+import Vit from "./pages/Vit";
+import Blip from "./pages/Blip";
+import Segment from "./pages/Segment";
 
-const COMPONENTS = { home: Home, setup: Setup, transfer: Transfer, binary: Binary, cnn: Cnn, augment: Augment, keras: Keras, images: Images, llm: Llm, notebooks: Notebooks, fixes: Fixes, glossary: Glossary };
+const COMPONENTS = { home: Home, setup: Setup, vit: Vit, detect: Detect, segment: Segment, blip: Blip, transfer: Transfer, binary: Binary, cnn: Cnn, augment: Augment, keras: Keras, images: Images, llm: Llm, notebooks: Notebooks, fixes: Fixes, glossary: Glossary };
 
 function parseHash() {
   const [page, ...rest] = location.hash.replace(/^#\/?/, "").split("/");
@@ -275,7 +279,7 @@ export default function DocApp() {
         <PageCtx.Provider value={route.page}>
           <Page sub={route.sub} key={route.page + (route.page === "notebooks" ? route.sub : "")} />
         </PageCtx.Provider>
-        <footer className="foot">Code from the course notebooks · every script tested in the exam environment (Python 3.12, torch 2.14, TF 2.21, albumentations 2.0)</footer>
+        <footer className="foot">Code from the course notebooks · every script tested in the pc-final environment (Python 3.12, torch 2.15, TF 2.22, OpenCV 4.14, transformers 5.27)</footer>
       </main>
       <Toc route={route} />
 
