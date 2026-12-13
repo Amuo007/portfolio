@@ -1,4 +1,4 @@
-const t="hw02b",e="HW02 Part B",o="LangChain + Ollama: ask Mistral the time, fix it with a tool",n="HW-2B.ipynb",a="llm",i=[{t:"code",s:"from langchain_ollama import OllamaLLM"},{t:"code",s:`# Connect LangChain to the local Mistral model through Ollama
+const t="hw02b",e="HW02 Part B",o="LangChain + Ollama: ask Mistral the time, fix it with a tool (missing cell restored)",n="HW-2B.ipynb",i="llm",a=[{t:"code",s:"from langchain_ollama import OllamaLLM"},{t:"code",s:`# Connect LangChain to the local Mistral model through Ollama
 
 llm = OllamaLLM(model="mistral")`},{t:"code",s:`# Ask Mistral a question
 
@@ -20,10 +20,12 @@ def get_current_time() -> str:
 
     """Returns the current local time."""
 
-    return datetime.now().strftime("%I:%M:%S %p")`},{t:"code",s:"print(get_current_time.invoke({}))",o:"12:17:26 PM"},{t:"code",s:"from langchain_ollama import ChatOllama"},{t:"code",s:`response = llm_with_tools.invoke("What is the current time?")
+    return datetime.now().strftime("%I:%M:%S %p")`},{t:"code",s:"print(get_current_time.invoke({}))",o:"12:17:26 PM"},{t:"code",s:"from langchain_ollama import ChatOllama"},{t:"code",s:`# Connect the chat model to Mistral and give it the tool
+chat_llm = ChatOllama(model="mistral", temperature=0)
+llm_with_tools = chat_llm.bind_tools([get_current_time])`},{t:"code",s:`response = llm_with_tools.invoke("What is the current time?")
 
 tool_call = response.tool_calls[0]
 
 tool_result = get_current_time.invoke(tool_call["args"])
 
-print(tool_result)`,o:"12:17:50 PM"}],l={id:t,title:e,desc:o,file:n,topic:"llm",cells:i};export{i as cells,l as default,o as desc,n as file,t as id,e as title,a as topic};
+print(tool_result)`,o:"12:17:50 PM"}],l={id:t,title:e,desc:o,file:n,topic:"llm",cells:a};export{a as cells,l as default,o as desc,n as file,t as id,e as title,i as topic};
