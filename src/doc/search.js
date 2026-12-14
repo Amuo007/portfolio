@@ -58,6 +58,23 @@ const TASKS = [
   ["SAM IoU table vs reference outlines", "segment", "block-sam_iou_recipe", "iou mean best method error map"],
   ["Click tool / outline tool", "segment", "tools", "prompt_tool outline_tool matplotlib"],
   ["Make label.json for BLIP", "blip", "data", "labels yes no car_dataset"],
+  ["Count objects / people in an image", "detect", "ifs", "how many counter count detections"],
+  ["Detect only one class (person, car, dog)", "detect", "ifs", "filter class keep only"],
+  ["Draw bounding boxes with labels", "detect", "block-yolo", "rectangle putText draw boxes"],
+  ["Crop and save each detected object", "detect", "block-owl", "crops save folder padding person_crops"],
+  ["Detect faces / any object from text", "detect", "ifs", "owlv2 prompts face car open vocabulary"],
+  ["Change patch size, heads or layers (ViT)", "vit", "ifs", "patch_size num_heads transformer_layers projection_dim"],
+  ["Compare accuracy, time and parameters (table)", "vit", "block-vit_recipe", "training time params table compare models"],
+  ["Caption an image (BLIP)", "blip", "block-blip", "caption describe image text"],
+  ["Zero-shot classification with a text question", "blip", "theory", "no training classifier yes no blip"],
+  ["BLIP accuracy and confusion matrix vs labels", "blip", "block-blip_recipe", "ground truth accuracy get_metrics"],
+  ["Segment my own photo into K colors", "segment", "ifs", "own image kmeans k colors clusters"],
+  ["Otsu automatic threshold", "segment", "block-seg_cluster", "otsu threshold unsupervised binary"],
+  ["Save the segmented video (mp4)", "segment", "block-seg_video", "VideoWriter output mp4 side by side frames"],
+  ["Which classes are in the video (pixel %)", "segment", "block-seg_video_recipe", "per-class pixel share person"],
+  ["Speed / FPS of two models", "segment", "numbers", "ms per frame fps timing faster"],
+  ["Mean IoU and best prompt method", "segment", "block-sam_iou_recipe", "mean row best every image table"],
+  ["Error map: extra and missed pixels", "segment", "block-sam", "error_map green red blue"],
 ];
 
 function buildIndex() {

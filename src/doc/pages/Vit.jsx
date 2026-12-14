@@ -6,8 +6,9 @@ export default function Vit() {
   return (
     <>
       <PageHead kicker="HW09 · horses vs camels · Keras" title="ViT vs CNN" likely="most">
-        Build a <Term k="vit">Vision Transformer</Term> from scratch, train it, then train a CNN on the same data with the
-        same settings and compare accuracy, loss, mistakes, time and parameter count.
+        Build a <Term k="vit">Vision Transformer</Term> from scratch, train it, then train a <Term k="cnn">CNN</Term> on the
+        same data with the same settings and compare accuracy, loss, mistakes, time and{" "}
+        <Term k="params">parameter</Term> count.
       </PageHead>
 
       <RecipeBar id="vit">
@@ -20,7 +21,7 @@ export default function Vit() {
           ["KAGGLE_SLUG / DATA_DIR", "Dataset to download, or a folder you already have (class = folder name).", <code>"horses_camels"</code>],
           ["IMG_SIZE", "Images are resized to this square. Must be a multiple of PATCH_SIZE.", "224 (try 128 if slow)"],
           ["PATCH_SIZE", <>Side of each square <Term k="patch">patch</Term>. Patches = (IMG_SIZE / PATCH_SIZE)².</>, "16 → 196 patches, 32 → 49"],
-          ["PROJECTION_DIM", "Length of each patch token after the Dense projection.", "64"],
+          ["PROJECTION_DIM", <>Length of each patch <Term k="token">token</Term> (a list of numbers) after the Dense layer.</>, "64"],
           ["NUM_HEADS", <><Term k="attention">Attention</Term> heads per transformer block.</>, "4"],
           ["TRANSFORMER_LAYERS", "How many transformer blocks are stacked.", "4 (2 = faster)"],
           ["BATCH_SIZE / EPOCHS / LR", "Same for both models (the homework rule).", "32 / 20 / 1e-3"],
@@ -58,11 +59,11 @@ export default function Vit() {
         <Fns
           rows={[
             ["Patches(patch_size)", "Keras layer: image → sequence of flattened patches.", "[batch, patches, p·p·3]"],
-            ["PatchEncoder(num_patches, dim)", "Dense projection + learned position embedding.", "[batch, patches, dim]"],
-            ["transformer_block(x, heads, key_dim, mlp_units)", "LayerNorm → multi-head attention → skip; LayerNorm → MLP (GELU) → skip.", "tensor"],
+            ["PatchEncoder(num_patches, dim)", <>Dense projection + learned <Term k="posembed">position embedding</Term>.</>, "[batch, patches, dim]"],
+            ["transformer_block(x, heads, key_dim, mlp_units)", <><Term k="layernorm">LayerNorm</Term> → multi-head <Term k="attention">attention</Term> → <Term k="skip">skip</Term>; LayerNorm → <Term k="mlp">MLP</Term> (GELU) → skip.</>, "tensor"],
             ["build_vit(img_size, patch_size, dim, heads, layers, classes)", "The HW09 ViT, softmax output.", "keras.Model"],
             ["build_cnn(img_size, classes, filters)", "4 × (Conv 3×3 + MaxPool) → Dense 256 → Dropout → softmax.", "keras.Sequential"],
-            ["train_and_time(model, train, val, epochs, lr)", "Adam + sparse categorical cross-entropy, timed.", "history, seconds"],
+            ["train_and_time(model, train, val, epochs, lr)", <><Term k="adam">Adam</Term> + sparse <Term k="cce">categorical cross-entropy</Term> (labels as 0, 1 instead of one-hot), timed.</>, "history, seconds"],
             ["plot_keras_history(history)", "Loss and accuracy curves.", "—"],
             ["predict_labels(model, ds)", "argmax of the softmax output.", "array of class ids"],
             ["show_patches(path, patch, size)", "The image drawn as its patch grid.", "—"],
@@ -91,13 +92,15 @@ export default function Vit() {
 
       <H2 id="theory">Theory answers</H2>
       <QA q="How does a Vision Transformer work?">
-        It cuts the image into fixed-size patches, flattens each patch and projects it to a vector (a token), adds a
-        position embedding so the model knows where each patch was, then runs transformer blocks: multi-head self-attention
+        It cuts the image into fixed-size <Term k="patch">patches</Term>, flattens each patch and projects it to a vector
+        (a <Term k="token">token</Term>), adds a <Term k="posembed">position embedding</Term> so the model knows where each
+        patch was, then runs transformer blocks: multi-head <Term k="attention">self-attention</Term>
         lets every patch look at every other patch, followed by an MLP. The tokens are pooled (or a class token is used)
         and a dense softmax layer classifies.
       </QA>
       <QA q="Why did the CNN beat the ViT here?">
-        Only 280 training images. CNNs have built-in assumptions (inductive bias): local filters and weight sharing, so
+        Only 280 training images. CNNs have built-in assumptions (<Term k="inductivebias">inductive bias</Term>): local
+        filters and weight sharing, so
         nearby pixels matter and a pattern is recognized anywhere. A ViT must learn those relations from data through
         attention, so it needs much more data (or pretraining) to do well.
       </QA>

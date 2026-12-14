@@ -15,7 +15,8 @@ export default function Blip() {
   return (
     <>
       <PageHead kicker="HW10 · car or not" title="BLIP: VQA & ITM" likely="mid">
-        Use <Term k="blip">BLIP</Term> as a zero-shot classifier: ask a yes/no question (<Term k="vqa">VQA</Term>) or score
+        Use <Term k="blip">BLIP</Term> as a <Term k="zeroshot">zero-shot</Term> classifier (no training): ask a yes/no
+        question (<Term k="vqa">VQA</Term>) or score
         "a photo of a car" against the image (<Term k="itm">ITM</Term>), then compare with your labels.
       </PageHead>
 
@@ -51,7 +52,7 @@ export default function Blip() {
       <Ifs
         rows={[
           ["Another object (dog, person…)", <>Change <code>QUESTION</code>, <code>SHORT_QUESTION</code>, <code>ITM_TEXT</code> and the labels</>],
-          ["Caption the images", <><code>caption(img)</code> (separate captioning model)</>],
+          [<Term k="caption">Caption the images</Term>, <><code>caption(img)</code> (separate captioning model)</>],
           ["Free answer to any question", <><code>vqa_answer(img, "What color is the car?")</code></>],
           ["ROC / AUC for ITM", <><code>plot_roc(truth, match)</code></>],
           ["Pick the best ITM threshold", <>Try several: <code>ITM_THRESHOLDS = [0.05, 0.1, 0.2, 0.5]</code></>],
@@ -65,7 +66,7 @@ export default function Blip() {
           rows={[
             ["blip(kind)", "Loads 'vqa', 'itm' or 'caption' once and caches it.", "processor, model"],
             ["vqa_answer(image, question)", "Free-text answer.", "str"],
-            ["vqa_yes_no(image, question)", "Forced choice: softmax over only the 'yes' and 'no' token scores.", "('yes'/'no', P(yes))"],
+            ["vqa_yes_no(image, question)", <>Forced choice: <Term k="softmax">softmax</Term> over only the 'yes' and 'no' <Term k="token">token</Term> scores, so the answer can only be yes or no.</>, "('yes'/'no', P(yes))"],
             ["itm_score(image, text)", "ITM head: probability the text matches the image.", "0..1"],
             ["caption(image)", "Image description.", "str"],
             ["load_yes_no_dataset(folder)", "label.json or yes/ + no/ folders.", "[(path, answer)]"],
@@ -96,8 +97,9 @@ export default function Blip() {
       </QA>
       <QA q="Advantages and disadvantages of BLIP as a classifier vs a fine-tuned CNN / ViT?">
         Advantages: no training and no labeled training data (zero-shot); a new class is just a new question; it can
-        also explain or caption. Disadvantages: large and slow, sensitive to wording and thresholds, not calibrated for
-        your classes, and usually less accurate than a model fine-tuned on enough labeled data for one specific task.
+        also explain or caption. Disadvantages: large and slow, sensitive to wording and thresholds, its scores are not
+        tuned to your classes (your real cars scored at most 0.16 on ITM), and usually less accurate than a model{" "}
+        <Term k="finetune">fine-tuned</Term> on enough labeled data for one specific task.
       </QA>
       <QA q='"What is contained in this image?" vs "Is this an image of a car? yes or no" — what task is each?'>
         The first is open-ended VQA, close to captioning/recognition: BLIP generates any answer ("blue car", "dog").
@@ -106,12 +108,13 @@ export default function Blip() {
       </QA>
       <QA q="What are VQA, ITM and ITC?">
         VQA: visual question answering, image + question → generated answer. ITM: image-text matching, a binary head
-        that says match / no match (used here as a probability). ITC: image-text contrastive, compares image and text
-        embeddings with a similarity score (CLIP-style), used for retrieval.
+        that says match / no match (used here as a probability). ITC: image-text contrastive, compares image and text{" "}
+        <Term k="embedding">embeddings</Term> with a similarity score (CLIP-style), used for retrieval.
       </QA>
       <QA q="How is BLIP built?">
-        A ViT image encoder plus a BERT-style text transformer; image and text are aligned in a shared embedding space
-        and fused with cross-attention, so one model can do captioning, VQA, retrieval and matching.
+        A <Term k="vit">ViT</Term> image encoder plus a BERT-style text transformer; image and text are aligned in a shared
+        embedding space and fused with cross-attention (text tokens look at image patches), so one model can do
+        captioning, VQA, retrieval and matching.
       </QA>
 
       <OriginalLinks topic="blip" />

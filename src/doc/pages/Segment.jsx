@@ -10,10 +10,11 @@ export default function Segment() {
   return (
     <>
       <PageHead kicker="HW11 · HW12" title="Segmentation" likely="most">
-        Give every pixel a group or a class. Unsupervised: <Term k="kmeans">K-means</Term> and{" "}
-        <Term k="meanshift">Mean Shift</Term> on colors (HW11 A). Semantic: <Term k="deeplab">DeepLabV3</Term> vs{" "}
-        <Term k="lraspp">LR-ASPP</Term> on a video (HW11 B). Promptable: <Term k="sam">SAM</Term> masks from points and
-        boxes, scored with <Term k="iou">IoU</Term> against your own outlines (HW12).
+        Give every pixel a group or a class (<Term k="segmentation">segmentation</Term>). Unsupervised (no labels):{" "}
+        <Term k="kmeans">K-means</Term> and <Term k="meanshift">Mean Shift</Term> on colors (HW11 A). Semantic (a class
+        name per pixel): <Term k="deeplab">DeepLabV3</Term> vs <Term k="lraspp">LR-ASPP</Term> on a video (HW11 B).
+        Promptable: <Term k="sam">SAM</Term> <Term k="mask">masks</Term> from points and boxes, scored with{" "}
+        <Term k="iou">IoU</Term> against your own outlines (HW12).
       </PageHead>
 
       <RecipeBar id="seg_cluster" />
@@ -61,7 +62,7 @@ export default function Segment() {
       <Ifs
         rows={[
           ["Use your own image", <><code>IMAGE = "01.jpeg"</code> (next to the notebook)</>],
-          ["Find the best K", <>Elbow plot: pick the K where inertia stops dropping fast (your HW: about 5)</>],
+          ["Find the best K", <><Term k="elbow">Elbow</Term> plot: pick the K where <Term k="inertia">inertia</Term> stops dropping fast (your HW: about 5)</>],
           ["Mean Shift finds too many / too few groups", <><code>MS_QUANTILE</code> up → fewer groups, down → more</>],
           ["Is thresholding unsupervised segmentation?", <>Yes: <code>otsu_segment(img)</code> is in the script; see theory</>],
           ["Use your own video", <><code>VIDEO = "01.mp4"</code> (5–10 s, low resolution; cite the source, e.g. pexels.com)</>],
@@ -82,7 +83,7 @@ export default function Segment() {
             ["kmeans_segment(img, k)", "Each pixel → its group's center color.", "image, labels, inertia"],
             ["elbow(img, ks)", "Inertia for every K + plot.", "list"],
             ["meanshift_segment(img, quantile, sample)", "Bandwidth estimated, fit on a sample, every pixel labeled.", "image, labels, groups, bandwidth"],
-            ["otsu_segment(img)", "2 groups by brightness, threshold picked automatically.", "mask, t"],
+            ["otsu_segment(img)", <>2 groups by brightness, threshold picked automatically (<Term k="otsu">Otsu</Term>).</>, "mask, t"],
             ["show_row / show_groups", "Side-by-side images; each group alone with its % of pixels.", "—"],
           ]}
         />
@@ -95,7 +96,7 @@ export default function Segment() {
       <BlockSection id="seg_video">
         <Fns
           rows={[
-            ["load_seg_models()", "deeplabv3_mobilenet_v3_large + lraspp_mobilenet_v3_large, pretrained.", "models, classes (21), preprocess"],
+            ["load_seg_models()", <>deeplabv3_mobilenet_v3_large + lraspp_mobilenet_v3_large, <Term k="pretrained">pretrained</Term> (<Term k="mobilenet">MobileNetV3</Term> backbone).</>, "models, classes (21), preprocess"],
             ["get_video(source)", "File or URL (downloaded) → prints size, FPS, frames.", "path"],
             ["segment(model, frame, preprocess)", "One BGR frame → class id per pixel.", "H×W uint8"],
             ["colorize(frame, mask)", "Blends a color per class over the frame.", "image"],
@@ -112,11 +113,11 @@ export default function Segment() {
       <BlockSection id="sam">
         <Fns
           rows={[
-            ["load_sam()", "SAM ViT-B; uses sam_vit_b_01ec64.pth next to the notebook or ~/datasets (downloads once).", "SamPredictor"],
+            ["load_sam()", <>SAM ViT-B; uses the <Term k="checkpoint">checkpoint</Term> sam_vit_b_01ec64.pth next to the notebook or in ~/datasets (downloads once).</>, "SamPredictor"],
             ["run_sam(predictor, points, labels, box)", "3 candidate masks, keeps the best by SAM's own score.", "mask, scores, best score"],
             ["overlay / draw_prompts", "Mask in blue; green star +, red star −, yellow box.", "—"],
             ["iou(pred, ref)", "Overlap / union; checks sizes; empty union → nan.", "0..1"],
-            ["error_map(ax, image, pred, ref)", "Green both, red extra, blue missed.", "—"],
+            ["error_map(ax, image, pred, ref)", <>Green both, red extra, blue missed (compared with the <Term k="groundtruth">ground truth</Term>).</>, "—"],
             ["outlines_to_mask(outlines, w, h)", "Rebuild a mask from saved outline points (add / cut).", "bool mask"],
           ]}
         />
@@ -148,7 +149,7 @@ export default function Segment() {
         rows={[
           ["HW11 A elbow", "Inertia drops fast until K ≈ 5, then flattens → K = 5"],
           ["HW11 A Mean Shift", "Bandwidth 53.1 → 9 groups (fit on 10,000 sampled pixels)"],
-          ["HW11 B speed (CPU)", "DeepLabV3 225 ms/frame (4.4 FPS) vs LR-ASPP 190 ms/frame (5.3 FPS)"],
+          ["HW11 B speed (CPU)", <>DeepLabV3 225 ms/frame (4.4 <Term k="fps">FPS</Term>) vs LR-ASPP 190 ms/frame (5.3 FPS)</>],
           ["HW12 A SAM scores", "0.935–0.994 for every prompt (SAM rates itself high)"],
           ["HW12 B mean IoU", "Point 0.851 · Pos + neg 0.861 (best) · Box 0.737; cup box only 0.462"],
         ]}
@@ -157,7 +158,8 @@ export default function Segment() {
       <H2 id="theory">Theory answers</H2>
       <QA q="Supervised vs unsupervised segmentation (with examples)?">
         Supervised: trained on images where every pixel is labeled, so it can name regions (road, person). Needs lots of
-        labeled data. Examples: U-Net, Mask R-CNN, DeepLabV3. Unsupervised: no labels or training; pixels are grouped by
+        labeled data. Examples: <Term k="unet">U-Net</Term>, Mask R-CNN, DeepLabV3. Unsupervised: no labels or training;
+        pixels are grouped by
         similarity (color, brightness, position), so groups have no names. Examples: K-means, Mean Shift, thresholding,
         region growing.
       </QA>
@@ -182,13 +184,15 @@ export default function Segment() {
         class map.
       </QA>
       <QA q="Main difference between DeepLabV3 and LR-ASPP?">
-        Both use a MobileNetV3 backbone. DeepLabV3 uses ASPP (atrous spatial pyramid pooling): several parallel dilated
+        Both use a <Term k="mobilenet">MobileNetV3</Term> <Term k="backbone">backbone</Term>. DeepLabV3 uses{" "}
+        <Term k="aspp">ASPP</Term> (atrous spatial pyramid pooling): several parallel dilated
         convolutions with different rates plus image pooling, seeing small and large context. More accurate, more
         compute. LR-ASPP (Lite Reduced ASPP) is a lightweight head for phones: one branch with a global-pooling attention
         gate, plus low-level features for detail. Faster, usually a little less accurate.
       </QA>
       <QA q="Which model performed better on your video?">
-        Without ground truth, compare visually: DeepLabV3 usually gives smoother, more complete masks with fewer flickers;
+        Without <Term k="groundtruth">ground truth</Term>, compare visually: DeepLabV3 usually gives smoother, more
+        complete masks with fewer flickers;
         LR-ASPP is faster (190 vs 225 ms per frame on your CPU). So DeepLabV3 for quality, LR-ASPP for speed.
       </QA>
       <QA q="SAM's score vs IoU: what does each measure?">

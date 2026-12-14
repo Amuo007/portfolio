@@ -5,8 +5,10 @@ export default function Detect() {
   return (
     <>
       <PageHead kicker="HW08 · YOLOv3 + OWLv2" title="Object detection" likely="most">
-        Part A: <Term k="yolo">YOLOv3</Term> through OpenCV, then compare raw boxes, a confidence filter and{" "}
-        <Term k="nms">NMS</Term>. Part B: <Term k="owlv2">OWLv2</Term> finds people from text prompts and saves padded crops.
+        Part A: <Term k="yolo">YOLOv3</Term> through OpenCV, then compare raw boxes, a{" "}
+        <Term k="confidence">confidence</Term> filter and <Term k="nms">NMS</Term> (removes duplicate boxes). Part B:{" "}
+        <Term k="owlv2">OWLv2</Term> finds people from text prompts (<Term k="openvocab">open-vocabulary</Term>) and saves
+        padded crops.
       </PageHead>
 
       <RecipeBar id="yolo" />
@@ -24,7 +26,7 @@ export default function Detect() {
       <Settings
         rows={[
           ["IMAGE", "Photo to detect in: a URL or a file next to the notebook.", <><code>"test.jpg"</code>, any URL</>],
-          ["CONF", <>Minimum <Term k="confidence">confidence</Term> (objectness × best class score) to keep a box.</>, "0.5, 0.3, 0.8"],
+          ["CONF", <>Minimum <Term k="confidence">confidence</Term> (<Term k="objectness">objectness</Term> × best class score) to keep a box.</>, "0.5, 0.3, 0.8"],
           ["NMS", <>Overlap (<Term k="iou">IoU</Term>) above which two boxes count as duplicates; the weaker one is removed.</>, "0.5"],
           ["NMS_TRY", "NMS thresholds to compare side by side.", <code>[0.3, 0.5, 0.8]</code>],
           ["INPUT_SIZE", "YOLO resizes the photo to this square. Bigger finds smaller objects but is slower.", "320, 416, 608"],
@@ -64,9 +66,9 @@ export default function Detect() {
         <Fns
           rows={[
             ["get_yolo_files()", "Downloads yolov3.cfg, coco.names and yolov3.weights (236 MB) into ~/datasets/yolov3 once.", "—"],
-            ["load_yolo()", "Loads the Darknet network with cv2.dnn.", "net, out_layers, classes"],
-            ["load_image_bgr(source)", "File or URL → OpenCV BGR image.", "image"],
-            ["yolo_forward(net, out_layers, image, size)", "Blob (1/255, resize, BGR→RGB) → forward pass through the 3 output layers.", "3 arrays of rows (cx, cy, w, h, obj, 80 scores)"],
+            ["load_yolo()", <>Loads the Darknet network with cv2.dnn and the 80 <Term k="coco">COCO</Term> class names.</>, "net, out_layers, classes"],
+            ["load_image_bgr(source)", <>File or URL → OpenCV <Term k="bgr">BGR</Term> image.</>, "image"],
+            ["yolo_forward(net, out_layers, image, size)", <><Term k="blob">Blob</Term> (1/255, resize, BGR→RGB) → forward pass through the 3 output layers.</>, "3 arrays of rows (cx, cy, w, h, obj, 80 scores)"],
             ["decode(outputs, image, conf_threshold)", "Candidates → pixel boxes, keeping confidence above the threshold (-1 = keep all).", "boxes, confs, ids"],
             ["nms(boxes, confs, conf, nms_threshold)", "cv2.dnn.NMSBoxes: removes overlapping duplicates.", "indices kept"],
             ["iou_xywh(a, b)", "Intersection over union of two [x, y, w, h] boxes.", "0..1"],
@@ -83,7 +85,7 @@ export default function Detect() {
       <BlockSection id="owl">
         <Fns
           rows={[
-            ["load_owlv2()", "google/owlv2-base-patch16-ensemble on the Mac GPU (mps).", "processor, model"],
+            ["load_owlv2()", <>google/owlv2-base-patch16-ensemble on the Mac GPU (<Term k="mps">mps</Term>).</>, "processor, model"],
             ["load_pil(source)", "URL (with a browser User-Agent) or file → RGB image.", "PIL image"],
             ["owl_detect(processor, model, image, prompts, threshold, max_det)", "Text-prompt detection; boxes scaled to the padded square.", "[(word, score, [x1, y1, x2, y2])]"],
             ["save_crops(image, dets, pad_ratio, folder)", "Pads every box, crops, saves PNGs.", "padded dets, paths"],
@@ -101,8 +103,8 @@ export default function Detect() {
       <Table
         head={["What", "Value", "Why"]}
         rows={[
-          ["YOLOv3 raw predictions at 416", "10,647", "(13² + 26² + 52²) grid cells × 3 anchor boxes = 3,549 × 3"],
-          ["Values per prediction (COCO)", "85", "4 box numbers + 1 objectness + 80 class scores"],
+          ["YOLOv3 raw predictions at 416", "10,647", <>(13² + 26² + 52²) grid cells × 3 <Term k="anchor">anchor boxes</Term> = 3,549 × 3</>],
+          ["Values per prediction (COCO)", "85", <>4 box numbers + 1 <Term k="objectness">objectness</Term> + 80 class scores</>],
           ["Your HW08 A image", "10,647 → 20 → 6", "all → confidence > 0.5 → after NMS 0.5"],
           ["NMS 0.3 / 0.5 / 0.8", "6 / 6 / 11 boxes", "higher threshold = more overlap allowed = more boxes survive"],
           ["Your HW08 B image (OWLv2)", "13 people at 0.20, 0 at 0.40", "top score was only 0.36"],
@@ -136,9 +138,10 @@ export default function Detect() {
         padding (0.10) leaves margin; large padding pulls in background and neighbours when people stand close.
       </QA>
       <QA q="YOLO vs OWLv2?">
-        YOLO is a closed-set detector: it only knows the 80 COCO classes it was trained on, but it is fast. OWLv2 is
-        open-vocabulary: it matches image regions to any text prompt using a vision-language (CLIP-style) model, so new
-        classes need no training, but scores are lower and it is slower.
+        YOLO is a closed-set detector: it only knows the 80 <Term k="coco">COCO</Term> classes it was trained on, but it
+        is fast. OWLv2 is <Term k="openvocab">open-vocabulary</Term>: it matches image regions to any text prompt using a
+        vision-language (CLIP-style) model, so new classes need no training (<Term k="zeroshot">zero-shot</Term>), but
+        scores are lower and it is slower.
       </QA>
       <QA q="One-stage vs two-stage detectors?">
         Two-stage (R-CNN, Fast/Faster R-CNN): first propose regions, then classify each. Accurate, slower. One-stage (YOLO,
